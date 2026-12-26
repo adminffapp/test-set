@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Karar İşaretle">
+<meta name="theme-color" content="#E9EDF2" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141B27" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="icon" href="ikon.png">
+<title>Karar İşaretle</title>
+<style>
+:root{color-scheme:light dark;--zemin:#E9EDF2;--kagit:#fff;--yazi:#17233B;--soluk:#55627A;--cizgi:#C9D1DC;--murekkep:#23458F;--murekkepUstu:#fff;
+--cok:#14663F;--cokZ:#DDF0E4;--ala:#835300;--alaZ:#F9EBCD;--siz:#8B2F3C;--sizZ:#F7E0E2;--boy:18px}
+@media(prefers-color-scheme:dark){:root{--zemin:#141B27;--kagit:#1D2635;--yazi:#E6EBF3;--soluk:#A3AFC2;--cizgi:#37435A;--murekkep:#9DB8F5;--murekkepUstu:#101828;
+--cok:#8FD9AE;--cokZ:#17402B;--ala:#F1C878;--alaZ:#47340F;--siz:#F2A9B2;--sizZ:#4E2027}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:17px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--murekkep);outline-offset:2px}
+[hidden]{display:none!important}
+.kap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.ust{position:sticky;top:0;z-index:5;background:var(--zemin);padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--cizgi)}
+.ust .kap{display:flex;align-items:center;gap:8px;min-height:52px}
+.ust strong{flex:1;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duz{background:none;border:0;color:var(--murekkep);min-height:44px;padding:0 6px;font-weight:600}
+.ana{background:var(--murekkep);color:var(--murekkepUstu);border:0;border-radius:10px;min-height:50px;padding:0 18px;font-weight:600;width:100%}
+.ikinci{background:none;border:1.5px solid var(--murekkep);color:var(--murekkep);border-radius:10px;min-height:46px;padding:0 14px;font-weight:600}
+h1{font:600 28px/1.2 ui-serif,"New York",Georgia,serif;margin:22px 0 6px;text-wrap:balance}
+.sayim{color:var(--soluk);margin:0 0 16px;font-variant-numeric:tabular-nums}
+.arac{display:flex;gap:8px;margin:14px 0}
+.arac input,.arac select{min-height:46px;border:1px solid var(--cizgi);border-radius:10px;background:var(--kagit);padding:0 12px;min-width:0;font-size:17px}
+.arac input{flex:1}
+.uyari{background:var(--alaZ);color:var(--ala);padding:12px 14px;margin:14px 0;border-radius:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.uyari button{color:inherit;text-decoration:underline;flex:none}
+ul{list-style:none;margin:0;padding:0}
+.liste{background:var(--kagit);margin:0 -16px;border-block:1px solid var(--cizgi)}
+.liste li+li{border-top:1px solid var(--cizgi)}
+.liste button{display:block;width:100%;text-align:left;background:none;border:0;padding:13px 16px}
+.liste li{content-visibility:auto;contain-intrinsic-size:auto 104px}
+.bas{display:flex;justify-content:space-between;font-weight:650;font-variant-numeric:tabular-nums}
+.bas span:last-child{color:var(--soluk);font-weight:400}
+.oz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--soluk);font-size:15.5px;margin:3px 0 9px}
+.serit{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.serit i{height:5px;background:var(--cizgi)}
+.serit .cok{background:var(--cok)}.serit .ala{background:var(--ala)}.serit .siz{background:var(--siz)}
+.metin{font-family:ui-serif,"New York",Georgia,serif;font-size:var(--boy);line-height:1.62;overflow-wrap:anywhere}
+.hikaye{background:var(--kagit);margin:16px -16px 0;padding:18px 16px;border-block:1px solid var(--cizgi);white-space:pre-line}
+h2{font-size:19px;margin:26px 0 8px}
+.kararlar li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--cizgi)}
+.kararlar .no{flex:1;min-width:0;font-weight:600;font-variant-numeric:tabular-nums}
+.etk{display:inline-block;font-weight:600;font-size:15px;padding:2px 9px;border-radius:5px;margin-top:3px}
+.etk.cok{background:var(--cokZ);color:var(--cok)}.etk.ala{background:var(--alaZ);color:var(--ala)}.etk.siz{background:var(--sizZ);color:var(--siz)}
+.gec{display:flex;gap:10px;padding:22px 0 calc(28px + env(safe-area-inset-bottom))}.gec button{flex:1}
+details{background:var(--kagit);margin:14px -16px 0;border-block:1px solid var(--cizgi)}
+summary{padding:12px 16px;min-height:46px;font-weight:600;color:var(--murekkep);cursor:pointer}
+details .metin{padding:0 16px 16px;white-space:pre-line}
+.karar{padding:18px 0 40px}
+.karar p{margin:0 0 .85em;content-visibility:auto;contain-intrinsic-size:auto 120px}
+.alt{position:sticky;bottom:0;background:var(--kagit);border-top:1px solid var(--cizgi);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+.sec{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
+.sec button{min-height:54px;border-radius:8px;border:1.5px solid;background:none;font-weight:650;padding:4px;font-size:16px}
+.sec .cok{color:var(--cok);border-color:var(--cok)}.sec .ala{color:var(--ala);border-color:var(--ala)}.sec .siz{color:var(--siz);border-color:var(--siz)}
+.sec [aria-pressed=true].cok{background:var(--cok);color:var(--kagit)}.sec [aria-pressed=true].ala{background:var(--ala);color:var(--kagit)}.sec [aria-pressed=true].siz{background:var(--siz);color:var(--kagit)}
+.alt .ana{margin-top:9px}
+#kd{font-size:15px;color:var(--soluk);text-align:center;padding-top:7px}#kd:empty{display:none}
+.sonuc{display:grid;gap:10px;padding:8px 0 calc(40px + env(safe-area-inset-bottom))}
+.not{color:var(--soluk);font-size:15.5px}
+</style>
+</head>
+<body>
+<div id="u"></div>
+<input type="file" id="dosya" accept=".csv,text/csv,text/plain" hidden>
+<script src="ayar.js"></script>
+<script src="data/hikayeler.js"></script>
+<script>
+'use strict';
+const AD={cok:'Çok alakalı',ala:'Alakalı',siz:'Alakasız'},ANAHTAR='karar_isaret_v1';
+const $=s=>document.querySelector(s),u=$('#u'),H=window.HIKAYELER,SIRA=new Map(H.map((h,i)=>[h[0],i]));
+let I={},G={},yedek=0,boy=18,filtre='hepsi',ara='',kayitSorunu=false;const kaydir={};
+try{const k=JSON.parse(localStorage.getItem(ANAHTAR)||'{}');I=k.i||{};G=k.g||{};yedek=k.y||0;boy=k.b||18}catch(e){kayitSorunu=true}
+function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify({i:I,g:G,y:yedek,b:boy}));kayitSorunu=false}catch(e){kayitSorunu=true}}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+const kac=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const etk=(h,k)=>(I[h+'|'+k]||[])[0];
+const zaman=h=>Math.max(0,...h[2].map(k=>(I[h[0]+'|'+k]||[0,0])[1]));
+const biten=h=>h[2].reduce((t,k)=>t+(etk(h[0],k)?1:0),0);
+const toplam=()=>Object.keys(I).length;
+const degisen=()=>Object.values(I).filter(x=>x[1]>yedek).length;
+const bekleyen=(h,haric)=>h[2].find(k=>k!==haric&&!etk(h[0],k));
+const git=y=>{location.hash=y};
+const metinHtml=t=>kac(t.replace(/\\([\\`*_{}\[\]()#+\-.!>|])/g,'$1\u0001').replace(/\u00a0/g,' '))
+  .split(/\n\s*\n|  \n/).map(p=>p.trim()).filter(Boolean)
+  .map(p=>'<p>'+p.replace(/^\*\s+(?!\u0001)/,'').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*\*/g,'').replace(/\u0001/g,'')+'</p>').join('');
+
+const devam=()=>{let s=-1,t=0;H.forEach((h,i)=>{if(biten(h)===10){const z=zaman(h);if(z>=t){t=z;s=i}}});
+  return H.slice(s+1).find(h=>bekleyen(h))||H.find(h=>bekleyen(h))};
+/* ortak kayıt: her işaret kısa süre sonra veritabanına yazılır, açılışta geri okunur */
+const IZLE=new URLSearchParams(location.search).has('izle');
+const DB=(window.VERITABANI||'').trim().replace(/\/+$/,''),BULUT=!!(DB&&window.KOD);
+const adres=y=>DB+'/kayit/'+encodeURIComponent(window.KOD)+y+'.json';
+let bulutDurum=BULUT?'yukleniyor':'yok',gidiyor=false,sayac=0;
+const gidecek=()=>IZLE?[]:H.filter(h=>biten(h)&&zaman(h)>(G[h[0]]||0));
+async function gonder(){
+  clearTimeout(sayac);if(!BULUT||gidiyor||IZLE)return;gidiyor=true;let l;
+  try{while((l=gidecek()).length)for(const h of l){const t=zaman(h),k={};h[2].forEach(x=>{const e=etk(h[0],x);if(e)k[x]=e});
+      const c=await fetch(adres('/'+h[0]),{method:'PUT',body:JSON.stringify({k,t}),keepalive:true});
+      if(!c.ok)throw 0;G[h[0]]=t;kaydet();bulutDurum='tamam'}
+  }catch(e){bulutDurum='hata'}
+  gidiyor=false;kdYaz();
+}
+const birazdan=()=>{if(!BULUT)return;clearTimeout(sayac);sayac=setTimeout(gonder,1200);kdYaz()};
+async function al(){
+  if(!BULUT)return;
+  try{const c=await fetch(adres(''),{cache:'no-store'});if(!c.ok)throw 0;const d=await c.json()||{};
+    if(IZLE){I={};G={}}
+    for(const no in d){const h=H[SIRA.get(no)],v=d[no];if(!h||!v||!v.k)continue;
+      for(const x of h[2]){const a=no+'|'+x;if(AD[v.k[x]]&&(!I[a]||I[a][1]<v.t))I[a]=[v.k[x],v.t]}
+      G[no]=Math.max(G[no]||0,v.t)}
+    if(!IZLE)kaydet();bulutDurum='tamam';
+  }catch(e){bulutDurum='hata'}
+  if(!location.hash.includes('/'))ciz(true);else kdYaz();
+  gonder();
+}
+function kdYaz(){const e=$('#kd');if(!e||!BULUT)return;const n=gidecek().length;
+  e.textContent=bulutDurum==='yukleniyor'?'Kayıtlar alınıyor…':bulutDurum==='hata'?'Bağlantı yok, işaretler telefonda duruyor ve bağlantı gelince kaydedilecek':n?'Kaydediliyor…':toplam()?'Kaydedildi':''}
+addEventListener('online',()=>al());
+document.addEventListener('visibilitychange',()=>{if(gidecek().length)gonder()});
+setInterval(()=>{if(bulutDurum==='hata')al()},30000);
+
+/* karar metinleri hikâye hikâye yüklenir */
+let elde={no:null},bekle={};
+window.KARARLAR=(no,m)=>{elde={no,m};(bekle[no]||[]).forEach(f=>f(m));delete bekle[no]};
+function yukle(no){
+  if(elde.no===no)return Promise.resolve(elde.m);
+  return new Promise((ok,hata)=>{
+    if(bekle[no]){bekle[no].push(ok);return}
+    bekle[no]=[ok];const s=document.createElement('script');
+    s.src='data/'+no+'.js';s.onload=()=>s.remove();
+    s.onerror=()=>{s.remove();delete bekle[no];hata()};document.head.append(s)})}
+
+function liste(){
+  const n=toplam(),b=H.filter(h=>biten(h)===10).length,d=degisen();
+  const dv=devam();
+  const q=ara.trim().toLocaleLowerCase('tr');
+  const g=H.filter(h=>{const x=biten(h);
+    if(filtre==='kalan'&&x===10||filtre==='biten'&&x<10)return false;
+    if(!q)return true;
+    if(/^h?\d+$/.test(q))return String(+q.replace('h',''))===String(+h[0].slice(1))||h[2].includes(q);
+    return h[1].toLocaleLowerCase('tr').includes(q)});
+  const l=g.map(h=>`<li><button data-git="${h[0]}"><span class="bas"><span>${h[0]}</span><span>${biten(h)} / 10</span></span><span class="oz">${kac(h[1].slice(0,220))}</span><span class="serit">${h[2].map(k=>`<i class="${etk(h[0],k)||''}"></i>`).join('')}</span></button></li>`).join('');
+  if($('#lst')){$('#lst').innerHTML=l;$('#bos').hidden=!!g.length;return}
+  u.innerHTML=`<main class="kap"><div style="height:env(safe-area-inset-top)"></div>
+  <h1>${H.length} hikâye, her birinde 10 karar</h1>
+  <p class="sayim">${n.toLocaleString('tr')} / ${(H.length*10).toLocaleString('tr')} karar işaretlendi, ${b} hikâye tamam</p>
+  ${IZLE?'<div class="uyari">İzleme ekranı. Buradan işaret değiştirilemez.</div>':''}
+  ${IZLE?'':dv?`<button class="ana" data-git="${dv[0]}">${n?dv[0]+' ile devam et':'İşaretlemeye başla'}</button>`:BULUT?'<p>Bütün hikâyeler tamam. Yapmanız gereken başka bir şey yok, teşekkürler.</p>':`<button class="ana" data-git="sonuc">Hepsi bitti, sonuç dosyasını gönder</button>`}
+  <div id="kd" role="status" style="text-align:left"></div>
+  ${kayitSorunu?'<div class="uyari">Bu tarayıcı işaretleri saklayamıyor. Gizli sekmedeyseniz normal sekmede açın.</div>':''}
+  ${dv&&d>=200&&!BULUT?`<div class="uyari"><span>Son yedekten beri ${d} işaret var</span><button class="duz" data-git="sonuc">Yedek al</button></div>`:''}
+  <div class="arac"><input id="ara" type="search" placeholder="Numara veya kelime" aria-label="Hikâye ara" value="${kac(ara)}">
+  <select id="fil" aria-label="Göster"><option value="hepsi">Hepsi</option><option value="kalan">Kalanlar</option><option value="biten">Bitenler</option></select></div>
+  <ul class="liste" id="lst">${l}</ul><p id="bos" class="not" ${g.length?'hidden':''}>Bu aramaya uyan hikâye yok.</p>
+  ${BULUT&&!IZLE?'':'<div class="gec"><button class="ikinci" data-git="sonuc">Sonuçları gönder veya yedekten yükle</button></div>'}</main>`;kdYaz();
+  $('#fil').value=filtre;
+  $('#ara').oninput=e=>{ara=e.target.value;liste()};
+  $('#fil').onchange=e=>{filtre=e.target.value;liste()};
+}
+function hikaye(h){
+  const i=SIRA.get(h[0]);
+  u.innerHTML=`<header class="ust"><div class="kap"><button class="duz" data-git="">Hikâyeler</button><strong style="text-align:right">${h[0]}</strong></div></header>
+  <main class="kap"><section class="hikaye metin">${kac(h[1])}</section>
+  <h2>Bağlı kararlar <span style="font-weight:400;color:var(--soluk)">${biten(h)} / 10</span></h2>
+  <ul class="kararlar">${h[2].map(k=>{const e=etk(h[0],k);return `<li><div class="no">${k}${e?`<br><span class="etk ${e}">${AD[e]}</span>`:''}</div><button class="ikinci" data-git="${h[0]}/${k}">${e?'Tekrar oku':'Oku ve işaretle'}</button></li>`}).join('')}</ul>
+  <div class="gec">${i?`<button class="ikinci" data-git="${H[i-1][0]}">Önceki hikâye</button>`:''}${i<H.length-1?`<button class="${biten(h)===10?'ana':'ikinci'}" data-git="${H[i+1][0]}">Sonraki hikâye</button>`:''}</div></main>`;
+  yukle(h[0]).catch(()=>{});
+}
+function karar(h,k){
+  u.innerHTML=`<header class="ust"><div class="kap"><button class="duz" data-git="${h[0]}">${h[0]}</button><strong style="text-align:center">${k}</strong>
+  <button class="duz" id="kucuk" aria-label="Yazıyı küçült">A−</button><button class="duz" id="buyuk" aria-label="Yazıyı büyüt">A+</button></div></header>
+  <main class="kap"><details><summary>Hikâyeyi göster</summary><div class="metin">${kac(h[1])}</div></details>
+  <article class="karar metin" id="km"><p>Karar yükleniyor…</p></article></main>
+  <footer class="alt"><div class="kap"><div class="sec">${Object.keys(AD).map(e=>`<button class="${e}" data-e="${e}" aria-pressed="false">${AD[e]}</button>`).join('')}</div><div id="son"></div><div id="kd" role="status"></div></div></footer>`;
+  const durum=()=>{const e=etk(h[0],k),b=bekleyen(h,k),i=SIRA.get(h[0]);
+    document.querySelectorAll('.sec button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.e===e));
+    $('#son').innerHTML=!e?'':b?`<button class="ana" data-git="${h[0]}/${b}">Sonraki karar</button>`:i<H.length-1?`<button class="ana" data-git="${H[i+1][0]}">10 karar tamam, sonraki hikâye</button>`:`<button class="ana" data-git="${BULUT?'':'sonuc'}">${BULUT?'Hepsi bitti':'Sonuçları gönder'}</button>`;
+    if(BULUT)kdYaz();else $('#kd').textContent=biten(h)===10&&!kayitSorunu?h[0]+' telefona kaydedildi':'';
+    if(kayitSorunu)$('#son').insertAdjacentHTML('afterbegin','<div class="uyari">İşaret kaydedilemedi. Normal sekmede açın veya telefonda yer boşaltın.</div>')};
+  document.querySelectorAll('.sec button').forEach(x=>x.onclick=()=>{if(IZLE)return;const a=h[0]+'|'+k;
+    if(etk(h[0],k)===x.dataset.e){delete I[a];G[h[0]]=0}else I[a]=[x.dataset.e,Date.now()];kaydet();birazdan();durum()});
+  const b=n=>{boy=Math.min(28,Math.max(15,boy+n));kaydet();stil()};
+  $('#kucuk').onclick=()=>b(-1);$('#buyuk').onclick=()=>b(1);
+  const getir=()=>yukle(h[0]).then(m=>{if(location.hash==='#'+h[0]+'/'+k)$('#km').innerHTML=metinHtml(m[k])},()=>{const y=$('#km');if(!y)return;
+    y.innerHTML='<p>Karar açılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.</p><button class="ikinci" id="tek">Tekrar dene</button>';$('#tek').onclick=getir});
+  durum();getir();
+}
+const csv=()=>'\ufeffhikaye;karar_id;etiket;tarih\r\n'+Object.entries(I).sort((a,b)=>a[0]<b[0]?-1:1).map(([a,[e,t]])=>a.replace('|',';')+';'+AD[e]+';'+new Date(t).toISOString()).join('\r\n')+'\r\n';
+function sonuc(ileti){
+  const n=toplam(),s=e=>Object.values(I).filter(x=>x[0]===e).length;
+  u.innerHTML=`<header class="ust"><div class="kap"><button class="duz" data-git="">Hikâyeler</button><strong></strong></div></header>
+  <main class="kap"><h1>Sonuçlar</h1><p class="sayim">${n.toLocaleString('tr')} karar işaretli: ${s('cok')} çok alakalı, ${s('ala')} alakalı, ${s('siz')} alakasız</p>
+  <div class="sonuc">${ileti?`<div class="uyari" role="status">${kac(ileti)}</div>`:''}
+  <button class="ana" id="gonder" ${n?'':'disabled style="opacity:.5"'}>Sonuç dosyasını gönder</button>
+  <p class="not">WhatsApp, e-posta veya Dosyalar'a kaydetme seçenekleri açılır. İşaretler bu telefonda kayıtlıdır. Hepsi bitince bu dosyayı gönderin.</p>
+  <button class="ikinci" id="al">Yedekten yükle</button>
+  <p class="not">Daha önce gönderdiğiniz sonuç dosyasını seçin. Telefondaki daha yeni işaretler korunur.</p></div></main>`;
+  $('#gonder').onclick=async()=>{const ad='karar-isaretleri-'+new Date().toISOString().slice(0,10)+'.csv',an=Date.now(),f=new File([csv()],ad,{type:'text/csv'});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=ad;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+      yedek=an;kaydet();sonuc('Sonuç dosyası hazırlandı.')}
+    catch(e){if(e.name!=='AbortError')sonuc('Dosya gönderilemedi. Tekrar deneyin.')}};
+  $('#al').onclick=()=>$('#dosya').click();
+}
+$('#dosya').onchange=async e=>{const f=e.target.files[0];if(!f)return;const ters=Object.fromEntries(Object.entries(AD).map(([a,b])=>[b,a]));let n=0;
+  for(const s of (await f.text()).split(/\r?\n/)){const [h,k,t,z]=s.split(';'),i=SIRA.get(h),zs=Date.parse(z);
+    if(i===undefined||!H[i][2].includes(k)||!ters[t]||!zs)continue;const a=h+'|'+k;if(!I[a]||I[a][1]<zs){I[a]=[ters[t],zs];n++}}
+  e.target.value='';kaydet();sonuc(n?n+' işaret yüklendi.':'Bu dosyada yüklenecek yeni işaret yok.')};
+const stil=()=>document.documentElement.style.setProperty('--boy',boy+'px');
+let onceki=null;
+function ciz(yerinde){
+  const sy=scrollY;
+  const y=decodeURIComponent(location.hash.slice(1)),[a,b]=y.split('/'),h=H[SIRA.get(a)];
+  u.innerHTML='';
+  if(a==='sonuc')sonuc();else if(h&&b&&h[2].includes(b))karar(h,b);else if(h)hikaye(h);else liste();
+  const geri=onceki!==null&&onceki.startsWith(y)&&onceki!==y;
+  if(yerinde===true){scrollTo(0,sy);return}
+  scrollTo(0,geri?kaydir[y]||0:0);onceki=y;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-git]');if(b){kaydir[onceki||'']=scrollY;git(b.dataset.git)}});
+addEventListener('hashchange',ciz);
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+stil();ciz();al();
+</script>
+</body>
+</html>
